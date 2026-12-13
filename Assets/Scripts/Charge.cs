@@ -10,6 +10,8 @@ public class Charge : MonoBehaviour
     public int charge = 0;
     public TextMeshPro chargeText;
     private GameObject projectile;
+    public float recoilForce = 10f;
+    public int recoilThreshold = 5;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -43,13 +45,18 @@ public class Charge : MonoBehaviour
             projectile.GetComponent<ProjectileShoot>().Shoot(direction * projectileSpeed, charge);
             projectile.transform.SetParent(null);
             projectile = null;
+
+            if (charge > recoilThreshold)
+            {
+                
+            }
         }
         else if (newCharge == 1)
         {
             projectile = Instantiate(ChargePrefab);
             projectile.transform.SetParent(GunHolder.transform);
-            projectile.transform.localPosition = new Vector3(1.2f, 0, 0);
-            projectile.transform.localScale = new Vector3(0.2f, 0.2f, 0.2f);
+            projectile.transform.localPosition = new Vector3(2.65f, 0.5f, 0);
+            projectile.transform.localScale = new Vector3(0.02f, 0.02f, 0.02f);
             chargeText.text = newCharge.ToString();
         } else if (newCharge == 12)
         {
@@ -58,8 +65,8 @@ public class Charge : MonoBehaviour
         }
         else
         {
-            projectile.transform.localPosition = new Vector3(1.15f + newCharge * 0.05f, 0, 0);
-            float scale = 0.1f + newCharge * 0.1f;
+            projectile.transform.localPosition = new Vector3(2.6f + newCharge * 0.05f, 0.5f, 0);
+            float scale = 0.01f + newCharge * 0.01f;
             projectile.transform.localScale = new Vector3(scale, scale, scale);
             chargeText.text = newCharge.ToString();
         }

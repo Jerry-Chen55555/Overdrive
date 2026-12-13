@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -5,6 +6,8 @@ public class PlayerController : MonoBehaviour
 {
     public float moveSpeed = 10f;
     public float jumpPower = 10f;
+    public float recoilForce = 10f;
+    public int recoilThreshold = 5;
 
     public InputActionReference moveAction;
     public InputActionReference jumpAction;
@@ -36,7 +39,11 @@ public class PlayerController : MonoBehaviour
 
     void FixedUpdate()
     {
-        rb.linearVelocity = new Vector2(moveInput.x * moveSpeed, rb.linearVelocityY);
+        if (Mathf.Abs(moveInput.x) > 0.01f)
+        {
+            if (Mathf.Abs(moveInput.x) <= moveSpeed || Mathf.Sign(moveInput.x) != Math.Sign(rb.linearVelocityX))
+            rb.linearVelocity = new Vector2(moveInput.x * moveSpeed, rb.linearVelocityY);
+        }
 
         if (jumpRequested)
         {

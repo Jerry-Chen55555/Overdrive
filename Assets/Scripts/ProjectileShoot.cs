@@ -60,7 +60,7 @@ public class ProjectileShoot : MonoBehaviour
 
             Vector2 direction = playerRb.position - explosionCenter;
 
-            playerRb.AddForce(direction.normalized * explosionImpulse * charge, ForceMode2D.Impulse);
+            playerRb.linearVelocity = direction.normalized * explosionImpulse * (charge + 5);
         }
 
         Destroy(gameObject);
